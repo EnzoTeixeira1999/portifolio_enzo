@@ -1,6 +1,9 @@
 import { ArrowUpRight, ClipboardList, Database, MapPin, Package, QrCode, Route, ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 import "./tracePassCaseStudy.css";
+import guidedVideo from "../assets/tracepass/demonstracao.mp4";
+import guidedPoster from "../assets/tracepass/demonstracao-capa.webp";
+import tracePassMark from "../assets/tracepass/marca.svg";
 
 const repository = "https://github.com/EnzoTeixeira1999/enterprise-suite/tree/main/apps/tracepass#readme";
 const swagger = "https://tracepass-api.onrender.com/swagger-ui/index.html";
@@ -19,6 +22,10 @@ const copy = {
     tag: "Estudo de caso · Rastreabilidade de lotes",
     title: "Do primeiro registro à entrega.",
     intro: "O TracePass reúne a procedência, as movimentações e as ocorrências de cada lote em um passaporte digital. A equipe registra o que aconteceu. Quem recebe o produto consulta o histórico por link ou QR Code.",
+    guidedTitle: "Veja uma passagem virar registro",
+    guidedCaption: "Na demonstração, confirme São José e confira o progresso subir de um para dois pontos confirmados.",
+    role: "Meu papel",
+    contribution: "Implementei a interface de operação, o fluxo guiado e as regras que ligam saldo, lote de fabricação, remessa e histórico. A demonstração usa uma sessão isolada para que qualquer visitante possa experimentar sem login.",
     overview: "De onde veio este lote?",
     purpose: "Quando uma entrega passa por várias equipes, confirmar a origem, o último recebimento e o tratamento de um desvio pode exigir consultas a vários registros. O TracePass vincula essas informações ao mesmo código de lote. A operação encontra o histórico para trabalhar e o destinatário recebe uma visão pública para consulta.",
     nav: [["fluxo", "Como funciona"], ["exemplos", "Exemplos"], ["recursos", "Funcionalidades"], ["tecnologia", "Tecnologia"]],
@@ -27,8 +34,8 @@ const copy = {
       ["Empresas", "Crie ou escolha a empresa responsável pela operação."],
       ["Produtos", "Cadastre nome, SKU e unidade de medida."],
       ["Fornecedores", "Registre a procedência que poderá ser vinculada ao lote."],
-      ["Lotes", "Vincule produto e fornecedor. Informe código, fabricação, validade quando aplicável e quantidade inicial."],
-      ["Movimentações", "Registre data, responsável e local de cada evento. Marque o ponto no mapa ou informe as coordenadas."],
+      ["Lote de fabricação", "Vincule o produto e, quando houver, o fornecedor. Registre fabricação, validade e quantidade."],
+      ["Remessas", "Reserve uma quantidade do lote, defina as paradas e confirme as etapas do envio na ordem da operação."],
     ],
     optional: "Ocorrências entram no fluxo quando há um desvio. A equipe pode registrar a gravidade, investigar, documentar a resolução e liberar o lote após o tratamento.",
     examples: "Duas remessas para explorar",
@@ -48,6 +55,7 @@ const copy = {
     decisions: "Decisões por trás do produto",
     details: [
       ["O mapa representa eventos registrados", "O ponto mostra onde uma etapa foi registrada. Entre dois pontos, a linha apresenta a sequência de eventos e o histórico informa o que aconteceu em cada parada."],
+      ["Lote e remessa têm papéis diferentes", "Um lote guarda fabricação e saldo. Cada remessa reserva sua quantidade e tem uma trajetória própria."],
       ["Coordenadas funcionam como alternativa ao clique", "Latitude e longitude permitem salvar o local mesmo quando a cartografia detalhada demora ou falha. Um mapa-múndi simplificado mantém os pontos visíveis."],
       ["A demonstração tem uma base publicada", "O administrador consegue atualizar os casos sem uma nova publicação do código. Os visitantes podem testar os formulários na própria cópia."],
     ],
@@ -75,6 +83,10 @@ const copy = {
     tag: "Case study · Batch traceability",
     title: "From first record to delivery.",
     intro: "TracePass brings each batch’s origin, movements, and incidents into one digital passport. Teams record what happens. Recipients inspect the history through a link or QR code.",
+    guidedTitle: "See a stop become a traceable event",
+    guidedCaption: "In the demo, confirm the stop in São José and watch the confirmed stop count increase from one to two.",
+    role: "My role",
+    contribution: "I implemented the operations interface, the guided flow, and the rules that link available inventory, manufacturing batches, shipments, and their history. The demo uses an isolated session that anyone can try without signing in.",
     overview: "Where did this batch come from?",
     purpose: "When deliveries move across teams, checking origin, receipt, and how an exception was handled can mean searching through several records. TracePass ties that information to a single batch code. Operators can work from the history and recipients get a public view.",
     nav: [["fluxo", "Workflow"], ["exemplos", "Examples"], ["recursos", "Features"], ["tecnologia", "Technology"]],
@@ -83,8 +95,8 @@ const copy = {
       ["Companies", "Create or choose the organization responsible for the operation."],
       ["Products", "Record the product name, SKU, and unit of measure."],
       ["Suppliers", "Record the source that can be linked to the batch."],
-      ["Batches", "Link the product and supplier. Enter the batch code, manufacturing date, expiry if applicable, and initial quantity."],
-      ["Movements", "Log each event’s time, owner, and location. Pin it on the map or enter coordinates."],
+      ["Manufacturing batches", "Link the product and any supplier. Record the manufacturing date, expiry date, and quantity."],
+      ["Shipments", "Allocate inventory from the batch, plan the stops, and confirm shipment steps in order."],
     ],
     optional: "Log an incident when something goes wrong. The team can record severity, investigate, document the resolution, and release the batch after treatment.",
     examples: "Two shipments to explore",
@@ -104,6 +116,7 @@ const copy = {
     decisions: "Design decisions",
     details: [
       ["The map represents recorded events", "A pin shows where an event was recorded. Lines show the event sequence, and the timeline explains what happened at each stop."],
+      ["Batches and shipments have different responsibilities", "A batch holds manufacturing and inventory information. Each shipment allocates a portion and tracks its own journey."],
       ["Coordinates are an alternative to map clicks", "Enter latitude and longitude when detailed tiles are slow or unavailable. A simplified world map keeps pins visible."],
       ["The demo has a published dataset", "The administrator can update scenarios without redeploying the code. Visitors can try the forms in their own copy."],
     ],
@@ -158,7 +171,7 @@ function RouteStops({ stops }) {
 
 export default function TracePassCaseStudy({ language, liveUrl }) {
   const t = copy[language] ?? copy.pt;
-  const demo = liveUrl + "/laboratorio";
+  const demo = liveUrl + "/laboratorio?guiado=1";
 
   return (
     <main className="trace-case">
@@ -170,7 +183,7 @@ export default function TracePassCaseStudy({ language, liveUrl }) {
 
         <section className="trace-case__hero" aria-labelledby="trace-case-title">
           <div>
-            <div className="trace-case__brand"><span aria-hidden="true">TP</span> TracePass</div>
+            <div className="trace-case__brand"><img src={tracePassMark} width="42" height="40" alt="" /> TracePass</div>
             <p className="trace-case__category">{t.tag}</p>
             <h1 id="trace-case-title">{t.title}</h1>
             <p>{t.intro}</p>
@@ -195,6 +208,7 @@ export default function TracePassCaseStudy({ language, liveUrl }) {
 
         <section className="trace-case__section trace-case__purpose">
           <h2>{t.overview}</h2><p>{t.purpose}</p>
+          <h3>{t.role}</h3><p>{t.contribution}</p>
         </section>
 
         <section className="trace-case__section" id="fluxo">
@@ -203,7 +217,14 @@ export default function TracePassCaseStudy({ language, liveUrl }) {
             {t.steps.map(([title, description]) => <li key={title}><h3>{title}</h3><p>{description}</p></li>)}
           </ol>
           <p className="trace-case__note"><ShieldCheck size={22} aria-hidden="true" />{t.optional}</p>
-          <Capture name="operacao" caption={t.screenshots.operacao} />
+          <h3>{t.guidedTitle}</h3>
+          <figure className="trace-case__figure">
+            <video controls playsInline preload="none" poster={guidedPoster} width="1280" height="720"
+              aria-label={t.guidedTitle} style={{ width: "100%", height: "auto", display: "block" }}>
+              <source src={guidedVideo} type="video/mp4" />
+            </video>
+            <figcaption>{t.guidedCaption}</figcaption>
+          </figure>
         </section>
 
         <section className="trace-case__section" id="exemplos">

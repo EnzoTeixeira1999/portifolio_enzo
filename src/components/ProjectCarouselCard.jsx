@@ -15,12 +15,7 @@ function ProjectCarouselCard({ project, position, language = "pt" }) {
 
   const learnMoreLabel = language === "pt" ? "Saiba mais" : "Learn more";
   const developmentLabel = language === "pt" ? "Em desenvolvimento" : "In development";
-  const viewProjectLabel =
-    language === "pt"
-      ? "Ver projeto"
-      : project.liveLanguage
-        ? `View project (${project.liveLanguage})`
-        : "View project";
+  const viewProjectLabel = language === "pt" ? "Ver projeto" : "View Project";
 
   return (
     <article

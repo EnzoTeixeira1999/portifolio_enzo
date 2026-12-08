@@ -117,4 +117,14 @@
 }
 @media (max-width: 530px) {
   .trace-case__layers { grid-template-columns: minmax(0, 1fr); }
+  .trace-case__image-action {
+    position: static;
+    display: flex;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 0;
+    border-top: 1px solid var(--case-line);
+    border-radius: 0;
+  }
 }

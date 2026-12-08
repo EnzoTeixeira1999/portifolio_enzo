@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 
 function ProjectCarouselCard({ project, position, language = "pt" }) {
   const isCenter = position === "center";
+  const isPublished = project.status === "PUBLISHED";
 
   const getText = (value) =>
     typeof value === "object" ? value?.[language] : value;
@@ -48,8 +49,10 @@ function ProjectCarouselCard({ project, position, language = "pt" }) {
 
         <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-[#051b29]/85 to-cyan-950/30" />
 
-        <div className="absolute right-3 top-3 rounded-full border border-amber-300/25 bg-amber-300/10 px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-amber-200">
-          {project.status === "PUBLISHED"
+        <div className={`absolute right-3 top-3 rounded-full border px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.16em] ${
+          isPublished ? "border-emerald-300/30 bg-emerald-300/10 text-emerald-200" : "border-amber-300/25 bg-amber-300/10 text-amber-200"
+        }`}>
+          {isPublished
             ? language === "pt" ? "Publicado" : "Published"
             : developmentLabel}
         </div>

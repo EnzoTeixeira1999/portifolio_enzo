@@ -133,6 +133,36 @@
   [data-project="tracepass"] .project-card-content { border-radius: 0 0 22px 22px; }
 }
 
+@media (min-width: 768px) {
+  [data-project-carousel] [data-carousel-slide="center"]:has(> [data-project="tracepass"]) {
+    flex: 0 1 39%;
+    max-width: 450px;
+    min-width: 0;
+  }
+
+  [data-project-carousel]:has([data-carousel-slide="center"] > [data-project="tracepass"])
+    [data-carousel-slide="side"] > article {
+    container: tracepass-neighbor / inline-size;
+  }
+
+  @container tracepass-neighbor (width >= 264px) {
+    .project-card-actions > :is(a, span) {
+      padding-inline: .65rem;
+      white-space: nowrap;
+    }
+
+    .project-card-actions > span {
+      flex: 0 0 auto;
+    }
+  }
+
+  @container tracepass-neighbor (width < 264px) {
+    .project-card-actions {
+      flex-direction: column;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-project="tracepass"] .project-card-actions a { transition: none; }
 }

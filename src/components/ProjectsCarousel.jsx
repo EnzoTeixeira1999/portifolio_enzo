@@ -34,6 +34,7 @@ function ProjectsCarousel({ projects, language = "pt" }) {
       </div>
 
       <motion.div
+        data-project-carousel
         drag="x"
         dragConstraints={{ left: 0, right: 0 }}
         dragElastic={0.2}
@@ -41,7 +42,7 @@ function ProjectsCarousel({ projects, language = "pt" }) {
         className="flex w-full items-center justify-center gap-4 px-2 cursor-grab active:cursor-grabbing sm:gap-5"
       >
         {/* ESQUERDA */}
-        <div className="hidden md:flex justify-end flex-1">
+        <div data-carousel-slide="side" className="hidden md:flex justify-end flex-1">
           <ProjectCarouselCard
             project={projects[prevIndex]}
             position="side"
@@ -50,7 +51,7 @@ function ProjectsCarousel({ projects, language = "pt" }) {
         </div>
 
         {/* CENTRO */}
-        <div className="flex justify-center flex-[1.35]">
+        <div data-carousel-slide="center" className="flex justify-center flex-[1.35]">
           <ProjectCarouselCard
             project={projects[currentIndex]}
             position="center"
@@ -59,7 +60,7 @@ function ProjectsCarousel({ projects, language = "pt" }) {
         </div>
 
         {/* DIREITA */}
-        <div className="hidden md:flex justify-start flex-1">
+        <div data-carousel-slide="side" className="hidden md:flex justify-start flex-1">
           <ProjectCarouselCard
             project={projects[nextIndex]}
             position="side"

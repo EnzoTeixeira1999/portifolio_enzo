@@ -64,8 +64,10 @@ export const projectsData = [
       "Docker",
       "Flyway",
     ],
-    liveUrl: "https://tracepass-enterprise.vercel.app",
-    liveLanguage: "PT-BR",
+    liveUrl: {
+      pt: "https://tracepass-enterprise.vercel.app/?lang=pt",
+      en: "https://tracepass-enterprise.vercel.app/?lang=en",
+    },
     sourceUrl: "https://github.com/EnzoTeixeira1999/enterprise-suite",
     apiDocsUrl: "https://tracepass-api.onrender.com/swagger-ui/index.html",
     details: {

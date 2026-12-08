@@ -8,6 +8,12 @@ import batches from "../assets/tracepass/case-lotes.webp";
 import movements from "../assets/tracepass/case-movimentacoes.webp";
 import route from "../assets/tracepass/case-trajetoria.webp";
 import passport from "../assets/tracepass/case-passaporte.webp";
+import enCompanies from "../assets/tracepass/case-en-companies.jpg";
+import enProducts from "../assets/tracepass/case-en-products.jpg";
+import enBatches from "../assets/tracepass/case-en-batches.jpg";
+import enMovements from "../assets/tracepass/case-en-movements.jpg";
+import enRoute from "../assets/tracepass/case-en-route.jpg";
+import enPassport from "../assets/tracepass/case-en-passport.jpg";
 import "./tracePassCaseStudy.css";
 
 const repository = "https://github.com/EnzoTeixeira1999/enterprise-suite/tree/main/apps/tracepass#readme";
@@ -20,6 +26,15 @@ const captures = {
   movements: [movements, 1917, 872],
   route: [route, 1917, 868],
   passport: [passport, 1581, 872],
+};
+
+const englishCaptures = {
+  companies: [enCompanies, 1908, 994],
+  products: [enProducts, 1908, 994],
+  batches: [enBatches, 1908, 994],
+  movements: [enMovements, 1908, 994],
+  route: [enRoute, 1908, 1054],
+  passport: [enPassport, 1416, 841],
 };
 
 const steps = [
@@ -82,7 +97,7 @@ const copy = {
     tag: "Case study · Logistics traceability",
     title: "From product origin to delivery.",
     intro: "TracePass connects companies, suppliers, products, and batches to each shipment’s journey. Operators record each shipping step. Recipients check the origin, route, and history in a digital passport.",
-    cover: "Movements dashboard with the three sample shipments and their progress.",
+    cover: "Shipment tracking dashboard with all three sample shipments and their progress.",
     problem: "The problem",
     purpose: "When manufacturing, inventory, and transport teams keep separate records, confirming product origin or a shipment’s last stop means cross-checking several sources. TracePass brings that chain into one view.",
     role: "My contribution",
@@ -93,14 +108,14 @@ const copy = {
     steps: {
       companies: ["Companies and suppliers", "Identify the company responsible for the shipment and browse each partner’s catalog. For in-house production, the supplier link is optional.", "Ponte Norte Conectores profile showing its linked company, catalog, and provenance."],
       products: ["Products and origin", "Record the product photo, code, and unit. The manufacturing batch tracks origin, dates, and available inventory.", "Product catalog with the industrial cable’s details, origin, and manufacturing batches."],
-      batches: ["Shipment lots", "Allocate units from a manufacturing batch to a shipment, with a registration date, origin, destination, and planned stops.", "Selected shipment lot with quantity, provenance, and recorded timestamps."],
-      route: ["Movements and route", "Follow planning, picking, packing, dispatch, transport, and receipt. The map distinguishes planned stops from confirmed stops.", "Completed delivery with its timeline, estimated road route, and passport."],
+      batches: ["Shipments", "Allocate units from a manufacturing batch to a shipment and record its date, origin, destination, and planned stops.", "Shipment catalog and the selected shipment’s quantity, provenance, and recorded timestamps."],
+      route: ["Tracking and route", "Follow planning, picking, packing, dispatch, transport, and receipt. The map distinguishes planned stops from confirmed stops.", "Completed delivery with its timeline, estimated road route, and passport."],
     },
     examples: "Three shipments to explore",
     exampleIntro: "The demo opens without sign-in with three fictional scenarios in Santa Catarina, Brazil. Changes in the browser last until you leave or reload.",
     status: { done: "Completed", transit: "In transit", pending: "Not dispatched" },
     samples: [
-      ["Industrial Control Cable, 5 m", "In-house production. Follow the shipment from the factory to receipt, with a stop in São José."],
+      ["5 m Industrial Control Cable", "In-house production. Follow the shipment from the factory to receipt, with a stop in São José."],
       ["IP67 Connector Kit", "Sent by the supplier to the company. The transfer was recorded, and receipt is pending."],
       ["PT100 Temperature Sensor", "Direct shipment from the supplier to the customer. The route is planned, and dispatch is pending."],
     ],
@@ -120,8 +135,8 @@ const copy = {
   },
 };
 
-function Capture({ name, caption, openLabel, priority = false }) {
-  const [source, width, height] = captures[name];
+function Capture({ capture, caption, openLabel, priority = false }) {
+  const [source, width, height] = capture;
   return (
     <figure className="trace-case__figure">
       <a href={source} target="_blank" rel="noreferrer" aria-label={openLabel + " — " + caption}>
@@ -135,9 +150,11 @@ function Capture({ name, caption, openLabel, priority = false }) {
 
 export default function TracePassCaseStudy({ language, liveUrl }) {
   const t = copy[language] ?? copy.pt;
+  const gallery = language === "en" ? englishCaptures : captures;
   const [activeStep, setActiveStep] = useState(steps[0].id);
   const [stepTitle, stepDescription, stepCaption] = t.steps[activeStep];
   const demo = new URL("/laboratorio", liveUrl);
+  demo.searchParams.set("lang", language === "en" ? "en" : "pt");
 
   return (
     <main className="trace-case">
@@ -158,7 +175,7 @@ export default function TracePassCaseStudy({ language, liveUrl }) {
               <a href="#exemplos">{t.cases}</a>
             </div>
           </div>
-          <Capture name="movements" caption={t.cover} openLabel={t.openImage} priority />
+          <Capture capture={gallery.movements} caption={t.cover} openLabel={t.openImage} priority />
         </section>
 
         <nav aria-label={language === "en" ? "Case study sections" : "Seções do estudo de caso"} className="trace-case__nav">
@@ -182,7 +199,7 @@ export default function TracePassCaseStudy({ language, liveUrl }) {
           </div>
           <div className="trace-case__step" id="trace-case-step" aria-live="polite">
             <h3>{stepTitle}</h3><p>{stepDescription}</p>
-            <Capture name={activeStep} caption={stepCaption} openLabel={t.openImage} />
+            <Capture capture={gallery[activeStep]} caption={stepCaption} openLabel={t.openImage} />
           </div>
         </section>
 
@@ -206,7 +223,7 @@ export default function TracePassCaseStudy({ language, liveUrl }) {
           </div>
           <div className="trace-case__passport">
             <h3>{t.passportTitle}</h3>
-            <Capture name="passport" caption={t.passportCaption} openLabel={t.openImage} />
+            <Capture capture={gallery.passport} caption={t.passportCaption} openLabel={t.openImage} />
           </div>
         </section>
 
